@@ -11,7 +11,6 @@ export default function HomePage() {
     setError("")
 
     try {
-      console.log("[v0] Calling backend API...")
       const response = await fetch("http://localhost:5000/create-checkout-session", {
         method: "POST",
         headers: {
@@ -19,14 +18,11 @@ export default function HomePage() {
         },
       })
 
-      console.log("[v0] Response status:", response.status)
-
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`)
       }
 
       const data = await response.json()
-      console.log("[v0] Response data:", data)
 
       if (data.url) {
         // Redirect to Stripe checkout
@@ -35,7 +31,7 @@ export default function HomePage() {
         throw new Error("No redirect URL received from backend")
       }
     } catch (error) {
-      console.error("[v0] Payment error:", error)
+      console.error("Payment error:", error)
       setError(
         error instanceof Error
           ? error.message
